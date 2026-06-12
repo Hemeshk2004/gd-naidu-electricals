@@ -1,0 +1,153 @@
+const Database = require("better-sqlite3");
+
+const db = new Database("billing.db");
+
+const products = [
+
+["SUMEET-48",258],
+["SUMEET-45",258],
+["SUMEET-42",258],
+["SUMEET-38",258],
+["SUMEET-SP 16",263],
+["MAHARAJA LATEST",258],
+["MAHARAJA TURBO",258],
+["MAHARAJA BONUS R-H",273],
+["MAHARAJA L-H",273],
+["MAHARAJA SOLAC",273],
+["BUTTERFLY BEEMA",258],
+["BUTTERFLY CARDIAL",258],
+["BUTTERFLY HANDY",263],
+["BUTTERFLY HANDYPLUS",263],
+["BUTTERFLY FAMILJER",263],
+["BUTTERFLY EMERALD",263],
+["BUTTERFLY DESIRE",263],
+["BUTTERFLY DESIRE PLUS",263],
+["BUTTERFLY AMMA 034",273],
+["BUTTERFLY MAX PLUS",273],
+["BUTTERFLY IVORY",263],
+["BUTTERFLY AMMA 034 NEW",273],
+["BUTTERFLY AMMA",273],
+["BUTTERFLY AMMA HANDY PONDY",273],
+["UNIVERSAL SMALL",258],
+["UNIVERSAL 1/4",258],
+["PREETHI XL",263],
+["PREETHI XL NEW",263],
+["PREETHI POPULAR 048",263],
+["PREETHI ECOCHEF 046",263],
+["PREETHI ECOCHEF",263],
+["PREETHI PREMIUM",263],
+["PREETHI PLATINUM",263],
+["PREETHI STEEL",263],
+["PREETHI STEEL LATEST",263],
+["PREETHI STEEL LATEST NEW",263],
+["PREETHI STEEL LATEST BRG",263],
+["PREETHI STEEL LATEST BRG BUSH",273],
+["PREETHI BLUE LEAF",263],
+["PREETHI LAVENDER",263],
+["PREETHI TRIO",263],
+["PREETHI POPULAR",263],
+["PREETHI OLD",263],
+["TOSHIBA",263],
+["TOSHIBA LATEST",263],
+["PHILIPS 1616",263],
+["PHILIPS 1606",263],
+["PHILIPS 1618",263],
+["BOMBAY BIG CORE",263],
+["KENSTAR",263],
+
+["KENSENTOR",263],
+["KENSENTOR 20 MM",263],
+["KENSENTOR 25 MM",263],
+["BAJAJ GX-7",263],
+["BAJAJ GX 10",263],
+["BAJAJ BRAVE",263],
+["BAJAJ BRAVE 034",263],
+["PIGEON",263],
+["IND NATIONAL PANASONIC",263],
+["LOCAL VIDEOCON BIG CORE",263],
+["S.M. BORA",263],
+["TELULU TG-8",263],
+["AMMA ARMATURE",263],
+["AMMA LATEST",263],
+["AMMA-034",263],
+["PRESTIGE HERO DX",263],
+["PRESTIGE MARATHAN",263],
+["SUJATHA",380],
+["SUJATHA BEARING",380],
+["VIDIUM BIG CORE",283],
+["VIDIUM SMALL",283],
+["VIDIUM SMALL LATEST",283],
+["EXPRO",770],
+["DELHI ARM",258],
+["DELHI LOCAL",258],
+["PHILIPS 1631",263],
+["PREETHI LAVENDER SMALL",263],
+["BAJAJ GX-11",263],
+["VIDIUM 160MM",283],
+["VIDIUM 165MM",283],
+["BAJAJ 750 WATTS",300],
+["BOSH",390],
+["VIDIUM JUMBO",600],
+["VDMROC 1500 W",770],
+["PHILIPS 1632",263],
+["ULTRA",300],
+["BUTTERFLY GRAND",263],
+["BUTTERFLY CYCLONE",263],
+["VIDM 155CC SIC 20 MM",283],
+["BAJAJ 750 WATTS LONG",300],
+["VIDIUM SUJATHA",380],
+
+["750 WATTS COPPER MOTOR",675],
+["750 WATTS ALUMINIUM MOTOR",575],
+["550 WATTS COPPER MOTOR",635],
+["550 WATTS ALUMINIUM MOTOR",535]
+
+];
+
+const checkStmt = db.prepare(`
+SELECT id
+FROM products
+WHERE product_name = ?
+`);
+
+const insertStmt = db.prepare(`
+INSERT INTO products
+(
+    product_name,
+    brand,
+    model_number,
+    warranty,
+    hsn_code,
+    price,
+    stock_quantity
+)
+VALUES
+(?,?,?,?,?,?,?)
+`);
+
+let inserted = 0;
+
+for (const product of products) {
+
+    const exists =
+        checkStmt.get(product[0]);
+
+    if (!exists) {
+
+        insertStmt.run(
+            product[0],
+            "",
+            "",
+            "",
+            "",
+            product[1],
+            0
+        );
+
+        inserted++;
+    }
+}
+
+console.log(
+    `Imported ${inserted} products successfully`
+);

@@ -1,0 +1,51 @@
+{
+  "name": "gd-naidu-electricals",
+  "version": "1.0.0",
+  "main": "electron/main.js",
+  "homepage": "./",
+  "scripts": {
+    "dev": "concurrently \"vite --host 0.0.0.0\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "vite build",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.gdnaidu.billing",
+    "productName": "GD Naidu Electricals",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "database/**/*",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "billing.db",
+        "to": "billing.db"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.10.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.8",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.0.1",
+    "electron": "^35.3.0",
+    "electron-builder": "^25.1.8",
+    "electron-rebuild": "^3.2.9",
+    "vite": "^7.0.0",
+    "wait-on": "^9.0.10"
+  }
+}
